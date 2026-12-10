@@ -17,5 +17,61 @@ services:
       timeout: 5s
       retries: 10
 
+  employee-service:
+    build:
+      context: ./services/employee-service
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    env_file:
+      - ./services/employee-service/.env
+    environment:
+      PORT: "3001"
+      DB_HOST: mysql
+      DB_PORT: "3306"
+      DB_NAME: employee_db
+      TZ: Asia/Jakarta
+    depends_on:
+      mysql:
+        condition: service_healthy
+    ports:
+      - "3001:3001"
+
+  attendance-service:
+    build:
+      context: ./services/attendance-service
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    env_file:
+      - ./services/attendance-service/.env
+    environment:
+      PORT: "3002"
+      DB_HOST: mysql
+      DB_PORT: "3306"
+      DB_NAME: attendance_db
+      UPLOAD_DIR: /app/uploads
+      TZ: Asia/Jakarta
+    depends_on:
+      mysql:
+        condition: service_healthy
+    ports:
+      - "3002:3002"
+    volumes:
+      - attendance_uploads:/app/uploads
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_EMPLOYEE_API_URL: ${VITE_EMPLOYEE_API_URL:-http://localhost:3001}
+        VITE_ATTENDANCE_API_URL: ${VITE_ATTENDANCE_API_URL:-http://localhost:3002}
+    restart: unless-stopped
+    depends_on:
+      - employee-service
+      - attendance-service
+    ports:
+      - "8080:80"
+
 volumes:
   mysql_data:
+  attendance_uploads:
