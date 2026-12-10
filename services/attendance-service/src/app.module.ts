@@ -1,8 +1,10 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { AppController } from './app.controller.js';
-import { AppService } from './app.service.js';
+import { ServeStaticModule } from '@nestjs/serve-static';
+import { resolve } from 'node:path';
+import { AuthModule } from './auth/auth.module.js';
+import { AttendancesModule } from './attendances/attendances.module.js';
 
 @Module({
   imports: [
@@ -22,8 +24,15 @@ import { AppService } from './app.service.js';
         extra: { allowPublicKeyRetrieval: true },
       }),
     }),
+    ServeStaticModule.forRootAsync({
+      inject: [ConfigService],
+      useFactory: (config: ConfigService) => [{
+        rootPath: resolve(config.get<string>('UPLOAD_DIR') || './uploads'),
+        serveRoot: '/uploads',
+      }],
+    }),
+    AuthModule,
+    AttendancesModule,
   ],
-  controllers: [AppController],
-  providers: [AppService],
 })
 export class AppModule {}
