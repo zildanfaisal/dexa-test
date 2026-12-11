@@ -28,6 +28,8 @@ export function EmployeesPage() {
   const [page, setPage] = useState(1)
   const [searchInput, setSearchInput] = useState('')
   const [search, setSearch] = useState('')
+  const [roleFilter, setRoleFilter] = useState('')
+  const [statusFilter, setStatusFilter] = useState('')
   const [reloadKey, setReloadKey] = useState(0)
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
@@ -40,7 +42,13 @@ export function EmployeesPage() {
     let active = true
     employeeApi
       .get<PaginatedResponse<Employee>>('/employees', {
-        params: { search: search || undefined, page, limit: PAGE_SIZE },
+        params: {
+          search: search || undefined,
+          role: roleFilter || undefined,
+          isActive: statusFilter ? statusFilter === 'active' : undefined,
+          page,
+          limit: PAGE_SIZE,
+        },
       })
       .then((response) => {
         if (active) setResult(response.data)
@@ -55,7 +63,7 @@ export function EmployeesPage() {
     return () => {
       active = false
     }
-  }, [page, reloadKey, search])
+  }, [page, reloadKey, roleFilter, search, statusFilter])
 
   function handleSearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -122,6 +130,24 @@ export function EmployeesPage() {
     try {
       await employeeApi.delete(`/employees/${employee.id}`)
       setSuccess(`${employee.fullName} berhasil dinonaktifkan.`)
+      setPage(1)
+      setLoading(true)
+      setReloadKey((value) => value + 1)
+    } catch (requestError) {
+      setError(getApiErrorMessage(requestError))
+    }
+  }
+
+  async function handleActivate(employee: Employee) {
+    if (!window.confirm(`Aktifkan kembali akun ${employee.fullName}?`)) {
+      return
+    }
+
+    setError('')
+    setSuccess('')
+    try {
+      await employeeApi.patch(`/employees/${employee.id}/activate`)
+      setSuccess(`${employee.fullName} berhasil diaktifkan kembali.`)
       setPage(1)
       setLoading(true)
       setReloadKey((value) => value + 1)
@@ -203,6 +229,15 @@ export function EmployeesPage() {
               Nonaktifkan
             </button>
           )}
+          {!employee.isActive && (
+            <button
+              className="button button-secondary button-small"
+              onClick={() => void handleActivate(employee)}
+              type="button"
+            >
+              Aktifkan
+            </button>
+          )}
         </div>
       ),
     },
@@ -239,6 +274,40 @@ export function EmployeesPage() {
               type="search"
               value={searchInput}
             />
+          </div>
+          <div className="field employee-filter-field">
+            <label htmlFor="employee-role-filter">Role</label>
+            <select
+              id="employee-role-filter"
+              onChange={(event) => {
+                setRoleFilter(event.target.value)
+                setPage(1)
+                setLoading(true)
+                setError('')
+              }}
+              value={roleFilter}
+            >
+              <option value="">Semua role</option>
+              <option value="ADMIN">Admin HRD</option>
+              <option value="EMPLOYEE">Karyawan</option>
+            </select>
+          </div>
+          <div className="field employee-filter-field">
+            <label htmlFor="employee-status-filter">Status</label>
+            <select
+              id="employee-status-filter"
+              onChange={(event) => {
+                setStatusFilter(event.target.value)
+                setPage(1)
+                setLoading(true)
+                setError('')
+              }}
+              value={statusFilter}
+            >
+              <option value="">Semua status</option>
+              <option value="active">Aktif</option>
+              <option value="inactive">Nonaktif</option>
+            </select>
           </div>
           <button className="button button-secondary" type="submit">Cari</button>
           <span className="filter-spacer" />

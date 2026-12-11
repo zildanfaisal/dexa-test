@@ -123,10 +123,11 @@ All protected routes require `Authorization: Bearer <accessToken>`.
 |---|---|---|
 | POST | `/auth/login` | Public |
 | GET | `/auth/me` | Authenticated |
-| GET | `/employees?search=&page=&limit=` | Admin |
+| GET | `/employees?search=&role=&isActive=&page=&limit=` | Admin |
 | GET | `/employees/:id` | Admin |
 | POST | `/employees` | Admin |
 | PATCH | `/employees/:id` | Admin |
+| PATCH | `/employees/:id/activate` | Admin |
 | DELETE | `/employees/:id` | Admin; soft-deactivates |
 
 ### Attendance service (`:3002`)

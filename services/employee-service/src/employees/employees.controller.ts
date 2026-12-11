@@ -55,6 +55,11 @@ export class EmployeesController {
     return this.employeesService.update(id, body);
   }
 
+  @Patch(':id/activate')
+  activate(@Param('id', ParseIntPipe) id: number) {
+    return this.employeesService.activate(id);
+  }
+
   @Delete(':id')
   deactivate(
     @Param('id', ParseIntPipe) id: number,

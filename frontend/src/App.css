@@ -36,7 +36,10 @@
 }
 
 .brand strong {
+  color: var(--brand);
   font-size: 17px;
+  font-style: italic;
+  font-weight: 800;
   letter-spacing: -0.5px;
 }
 
@@ -74,7 +77,7 @@
 
 .main-nav a:hover,
 .main-nav a.active {
-  background: #eef4f3;
+  background: #f9ecea;
   color: var(--navy);
 }
 
@@ -208,7 +211,7 @@
 }
 
 .button-primary:hover:not(:disabled) {
-  background: #173c46;
+  background: #941f18;
 }
 
 .button-secondary {
@@ -501,6 +504,10 @@
 .employee-search .search-field {
   max-width: 390px;
   width: 100%;
+}
+
+.employee-search .employee-filter-field {
+  flex: 0 1 165px;
 }
 
 .filter-spacer {
@@ -796,9 +803,7 @@
 }
 
 .login-intro {
-  background:
-    radial-gradient(ellipse at 12% 90%, rgba(84, 150, 131, 0.25), transparent 34%),
-    linear-gradient(145deg, #102d35 0%, #173d45 57%, #22545a 100%);
+  background: #b3261e;
   color: #fff;
   display: flex;
   flex-direction: column;
@@ -809,15 +814,21 @@
 }
 
 .login-brand-mark {
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.17);
-  height: 47px;
+  background: transparent;
+  border: 0;
+  font-size: clamp(34px, 4vw, 48px);
+  font-style: italic;
+  font-weight: 800;
+  height: auto;
+  justify-content: flex-start;
+  letter-spacing: -1.5px;
   margin-bottom: 54px;
-  width: 47px;
+  padding: 0;
+  width: auto;
 }
 
 .login-intro .eyebrow {
-  color: #9bd0bb;
+  color: #f3c5c1;
 }
 
 .login-intro h1 {
@@ -829,7 +840,7 @@
 }
 
 .login-intro-copy {
-  color: #c1d1d0;
+  color: #f3d9d7;
   font-size: 14px;
   line-height: 1.65;
   max-width: 390px;
@@ -846,7 +857,7 @@
 }
 
 .intro-decoration span {
-  border: 1px solid #c6e2d5;
+  border: 1px solid #f3c5c1;
   border-radius: 80px;
   height: 310px;
   width: 90px;
@@ -970,6 +981,7 @@
   }
 
   .employee-search .search-field,
+  .employee-search .employee-filter-field,
   .monitoring-filters .field,
   .monitoring-filters .monitoring-search {
     flex: 1 1 100%;

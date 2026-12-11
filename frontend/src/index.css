@@ -1,6 +1,7 @@
 :root {
-  --navy: #14343d;
-  --teal: #287e74;
+  --brand: #b3261e;
+  --navy: var(--brand);
+  --teal: var(--brand);
   --ink: #1d3036;
   --muted: #718185;
   --line: #e4eae8;
@@ -43,11 +44,11 @@ input:focus-visible,
 textarea:focus-visible,
 select:focus-visible,
 label:focus-within {
-  outline: 3px solid rgba(40, 126, 116, 0.28);
+  outline: 3px solid rgba(179, 38, 30, 0.28);
   outline-offset: 2px;
 }
 
 ::selection {
-  background: #d9ebe5;
-  color: var(--navy);
+  background: #f7e5e3;
+  color: var(--brand);
 }

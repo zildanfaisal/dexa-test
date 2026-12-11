@@ -25,12 +25,25 @@ export class EmployeesService {
     const page = query.page ?? 1;
     const limit = query.limit ?? 10;
     const builder = this.employees.createQueryBuilder('employee');
+    const conditions: string[] = [];
+    const parameters: Record<string, string | boolean> = {};
 
     if (query.search?.trim()) {
-      builder.where(
+      conditions.push(
         '(employee.employeeCode LIKE :search OR employee.fullName LIKE :search OR employee.email LIKE :search)',
-        { search: `%${query.search.trim()}%` },
       );
+      parameters.search = `%${query.search.trim()}%`;
+    }
+    if (query.role !== undefined) {
+      conditions.push('employee.role = :role');
+      parameters.role = query.role;
+    }
+    if (query.isActive !== undefined) {
+      conditions.push('employee.isActive = :isActive');
+      parameters.isActive = query.isActive;
+    }
+    if (conditions.length > 0) {
+      builder.where(conditions.join(' AND '), parameters);
     }
 
     const [employees, total] = await builder
@@ -119,6 +132,12 @@ export class EmployeesService {
 
     const employee = await this.findEmployee(id);
     employee.isActive = false;
+    await this.employees.save(employee);
+  }
+
+  async activate(id: number): Promise<void> {
+    const employee = await this.findEmployee(id);
+    employee.isActive = true;
     await this.employees.save(employee);
   }
 

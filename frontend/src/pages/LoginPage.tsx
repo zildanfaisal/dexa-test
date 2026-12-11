@@ -34,8 +34,7 @@ export function LoginPage() {
   return (
     <div className="login-layout">
       <section className="login-intro">
-        <div className="login-brand-mark">D</div>
-        <p className="eyebrow">DEXA GROUP · PEOPLE PLATFORM</p>
+        <div className="login-brand-mark">dexa group</div>
         <h1>Selamat datang kembali.</h1>
         <p className="login-intro-copy">
           Satu tempat untuk absensi kerja dari rumah dan pengelolaan karyawan.

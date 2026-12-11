@@ -13,9 +13,8 @@ export function Navbar() {
   return (
     <header className="site-header">
       <NavLink className="brand" to={user?.role === 'ADMIN' ? '/admin/employees' : '/attendance'}>
-        <span className="brand-mark" aria-hidden="true">D</span>
         <span>
-          <strong>Dexa</strong>
+          <strong>dexa group</strong>
           <small>People &amp; Attendance</small>
         </span>
       </NavLink>
